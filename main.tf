@@ -110,7 +110,7 @@ resource "azurerm_virtual_machine" "main" {
   }
 
   provisioner "file" {
-    source = "./index.html"
+    source      = "./index.html"
     destination = "/home/testadmin/index.html"
   }
 
