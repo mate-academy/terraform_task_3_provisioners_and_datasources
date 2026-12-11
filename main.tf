@@ -43,9 +43,9 @@ resource "azurerm_virtual_machine" "main" {
 
 resource "null_resource" "install_nginx" {
   connection {
-    type = "ssh"
-    host = data.azurerm_virtual_machine.vm.private_ip_address
-    user = var.admin_username
+    type     = "ssh"
+    host     = data.azurerm_virtual_machine.vm.private_ip_address
+    user     = var.admin_username
     password = "Password1234!"
   }
   provisioner "remote-exec" {
@@ -55,13 +55,13 @@ resource "null_resource" "install_nginx" {
     ]
   }
   provisioner "file" {
-    source = "index.html"
+    source      = "index.html"
     destination = "/tmp/index.html"
   }
   provisioner "remote-exec" {
     inline = [
-       "sudo mv /tmp/index.html /var/www/html/index.html",
-       "sudo systemctl restart nginx"
+      "sudo mv /tmp/index.html /var/www/html/index.html",
+      "sudo systemctl restart nginx"
     ]
   }
 }
