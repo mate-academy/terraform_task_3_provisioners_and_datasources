@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nginx_VM</title>
+</head>
+<body>
+    <h1>Welcome to my Nginx web server!</h1>
+    <p>Deployed with Terraform on Microsoft Azure.</p>
+    <p>Created by Khrystyna Tkach.</p>
+</body>
+</html>
