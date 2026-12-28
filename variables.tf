@@ -20,5 +20,5 @@ variable "admin_username" {
 
 variable "ssh_private_key_path" {
   type    = string
-  default = "C:/Users/serge/.ssh/azure_task2"
+  default = "~/.ssh/id_rsa"
 }

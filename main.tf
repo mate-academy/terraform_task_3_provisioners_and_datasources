@@ -8,7 +8,7 @@ resource "null_resource" "nginx_setup" {
     type        = "ssh"
     host        = data.azurerm_public_ip.main.ip_address
     user        = var.admin_username
-    private_key = file(var.ssh_private_key_path)
+    private_key = file(pathexpand(var.ssh_private_key_path))
     timeout     = "5m"
   }
 
@@ -40,5 +40,3 @@ output "vm_public_ip" {
 output "nginx_url" {
   value = "http://${data.azurerm_public_ip.main.ip_address}"
 }
-
-
